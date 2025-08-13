@@ -1,21 +1,15 @@
 # Project Template
 
-A minimal backend template for experimenting with distributed systems patterns, inspired by the Twitter timeline example from _Designing Data-Intensive Applications_ by Martin Kleppmann.
-
-## Features
-
-- User authentication (username & password)
-- Posting messages ("tweets")
-- Timeline feed using **fan-out on write**
-- Asynchronous background processing for feed updates
+A minimal backend template.
 
 ## Tech Stack
 
 - **Python 3.13**
 - **FastAPI** (API framework)
 - **PostgreSQL** (database)
-- **Redis** (queue/pub-sub)
+- **Redis** (key/value db)
 - **Docker** (containerization)
+- **Traefik** (proxy)
 
 ## Getting Started
 
@@ -25,17 +19,23 @@ A minimal backend template for experimenting with distributed systems patterns, 
 - [Git](https://git-scm.com/)
 - [uv](https://docs.astral.sh/uv/)
 
-### Local Deployment
+### Development
 
-Clone the repository and start the services:
+Clone the repository and start the local stack with Docker Compose:
 
 ```bash
-git clone https://github.com/den0xquant/python-microservice-template
-cd python-microservice-template
-docker compose up --build -d
+git clone git@github.com:den0xquant/template-microservice.git
+cd template-microservice
+docker compose watch
 ```
 
-The API will be available at [http://localhost:80/docs](http://localhost:80/docs).
+Backend, JSON based web API based on OpenAPI: [http://localhost:8000](http://localhost:8000)
+
+Automatic interactive documentation with Swagger UI (from the OpenAPI backend): [http://localhost:8000/docs](http://localhost:8000/docs)
+
+Adminer, database web administration: - [http://localhost:8080](http://localhost:8080)
+
+Traefik UI, to see how the routes are being handled by the proxy: [http://localhost:8090](http://localhost:8090)
 
 ## License
 
