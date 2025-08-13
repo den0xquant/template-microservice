@@ -1,50 +1,41 @@
-# TEMPLATE
+# Project Template
 
-Experimental backend for exploring **fan-out** patterns in distributed systems.  
-Based on the **Twitter timeline** example from _Designing Data-Intensive Applications_ by Martin Kleppmann.
+A minimal backend template for experimenting with distributed systems patterns, inspired by the Twitter timeline example from _Designing Data-Intensive Applications_ by Martin Kleppmann.
 
-## Goals
+## Features
 
-- Understand the **fan-out on write** strategy.
-- Reproduce and experiment with the Twitter-style timeline model.
-- Practice working with denormalized data, eventual consistency, and feed generation.
+- User authentication (username & password)
+- Posting messages ("tweets")
+- Timeline feed using **fan-out on write**
+- Asynchronous background processing for feed updates
 
-## Stack
+## Tech Stack
 
 - **Python 3.13**
-- **FastAPI** — API framework
-- **PostgreSQL** — primary datastore
-- **Redis** — fanout queue / pub-sub
-- **FastAPI Background tasks** — background fanout processing
-- **Docker** — containerized setup
+- **FastAPI** (API framework)
+- **PostgreSQL** (database)
+- **Redis** (queue/pub-sub)
+- **Docker** (containerization)
 
-## Concepts implemented
+## Getting Started
 
-- Users can login using username and password
-- Users can post "tweets"
-- Timeline is either:
-  - **Fan-out on write**: push tweets to followers’ feeds at post time
-- Asynchronous background workers for fan-out processing
+### Prerequisites
 
-## Project Status
+- [Docker](https://www.docker.com/get-started)
+- [Git](https://git-scm.com/)
+- [uv](https://docs.astral.sh/uv/)
 
-🧪 Work in progress — intended as a learning sandbox.  
-Not production-ready. No tests.
+### Local Deployment
 
-## How to run
+Clone the repository and start the services:
 
 ```bash
-git clone https://github.com/den0xquant/fanout
-cd fanout
-docker-compose up --build
+git clone https://github.com/den0xquant/python-microservice-template
+cd python-microservice-template
+docker compose up --build -d
 ```
 
-API available at http://localhost:8000/docs
-
-## Related Reading
-
-Designing Data-Intensive Applications — Martin Kleppmann
-Chapters on data modeling, feed systems, and messaging patterns.
+The API will be available at [http://localhost:80/docs](http://localhost:80/docs).
 
 ## License
 

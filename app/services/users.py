@@ -75,7 +75,9 @@ def follow(*, session: Session, followee_id: uuid.UUID, follower_id: uuid.UUID) 
     Returns:
         str: "OK"
     """
-    statement = select(Follows).where(Follows.followee_id == followee_id, Follows.follower_id == follower_id)
+    statement = select(Follows).where(
+        Follows.followee_id == followee_id, Follows.follower_id == follower_id
+    )
     db_object = session.exec(statement).first()
     if not db_object:
         session.add(Follows(followee_id=followee_id, follower_id=follower_id))

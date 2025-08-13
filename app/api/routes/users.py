@@ -30,5 +30,9 @@ def get_user(*, session: SessionDependency, user_id) -> UserPublic:
 
 
 @router.post("/follow", summary="Follows on target user")
-def follow_user(*, session: SessionDependency, user: UserId, current_user: CurrentUserDependency) -> str:
-    return users.follow(session=session, followee_id=user.id, follower_id=current_user.id)
+def follow_user(
+    *, session: SessionDependency, user: UserId, current_user: CurrentUserDependency
+) -> str:
+    return users.follow(
+        session=session, followee_id=user.id, follower_id=current_user.id
+    )
